@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="校园失物招领静态演示平台，浏览失物与招领信息并提交线索。">
+  <title>拾光 · 校园失物招领平台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header container">
+    <a class="brand" href="index.html" aria-label="返回校园失物招领首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-12A7 7 0 0 0 5 9c0 6.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </span>
+      <span class="brand-copy"><strong>拾光</strong><small>校园失物招领平台</small></span>
+    </a>
+    <a class="button button-ghost admin-entry" href="admin.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      管理后台
+    </a>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">CAMPUS LOST &amp; FOUND</span>
+        <h1>让遗失有回音，<br><span>让拾获有归处。</span></h1>
+        <p>汇集校园里的失物与招领信息。你的一次留意，也许就能帮助物品回到主人身边。</p>
+      </div>
+      <div class="hero-stats" aria-label="平台信息统计">
+        <div class="stat-card stat-card-main">
+          <span>正在寻找归属</span>
+          <strong id="totalStat">0</strong>
+          <small>条校园信息</small>
+        </div>
+        <div class="stat-card"><span>失物</span><strong id="lostStat">0</strong><small>等待线索</small></div>
+        <div class="stat-card"><span>招领</span><strong id="foundStat">0</strong><small>等待认领</small></div>
+      </div>
+    </section>
+
+    <section class="content-section container" aria-labelledby="listTitle">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">INFORMATION BOARD</span>
+          <h2 id="listTitle">失物招领信息</h2>
+        </div>
+        <p id="resultSummary" aria-live="polite"></p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按信息类型筛选">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">全部 <span id="allCount">0</span></button>
+        <button class="filter-button" type="button" data-filter="lost" aria-pressed="false">失物 <span id="lostCount">0</span></button>
+        <button class="filter-button" type="button" data-filter="found" aria-pressed="false">招领 <span id="foundCount">0</span></button>
+      </div>
+
+      <div id="itemsGrid" class="items-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+        <h3>暂无此类信息</h3>
+        <p>可以切换到其他分类查看。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div><strong>拾光 · 校园失物招领</strong><span>让善意在校园中流动</span></div>
+      <p>静态演示项目：账号密码和数据仅保存在本地浏览器中，不适合真实生产环境。</p>
+    </div>
+  </footer>
+
+  <dialog id="itemDialog" class="item-dialog" aria-labelledby="modalTitle">
+    <button id="closeDialog" class="dialog-close" type="button" aria-label="关闭详情">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="modalVisual" class="modal-visual"></div>
+    <div class="modal-body">
+      <span id="modalType" class="type-badge"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription" class="modal-description"></p>
+      <dl class="detail-list">
+        <div><dt>地点</dt><dd id="modalLocation"></dd></div>
+        <div><dt>时间</dt><dd id="modalTime"></dd></div>
+        <div><dt>联系人</dt><dd id="modalContact"></dd></div>
+      </dl>
+      <div class="clue-summary"><span>当前已收到线索 / 认领说明</span><strong id="modalClueCount">0 条</strong></div>
+      <form id="clueForm" class="clue-form">
+        <h3>提交线索 / 认领说明</h3>
+        <label for="clueContent">说明内容 <span>必填</span></label>
+        <textarea id="clueContent" name="content" rows="4" maxlength="500" required placeholder="请描述你看到的线索，或说明物品特征以便核对"></textarea>
+        <label for="clueContact">你的联系方式 <span>选填</span></label>
+        <input id="clueContact" name="contact" type="text" maxlength="80" placeholder="方便联系人进一步核实的手机号或其他方式">
+        <button class="button button-primary button-full" type="submit">提交说明</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

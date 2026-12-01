@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="校园失物招领平台后台管理静态演示。">
+  <title>管理后台 · 校园失物招领平台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header container">
+    <a class="brand" href="index.html" aria-label="返回校园失物招领首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-12A7 7 0 0 0 5 9c0 6.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </span>
+      <span class="brand-copy"><strong>拾光</strong><small>校园失物招领平台</small></span>
+    </a>
+    <nav class="admin-nav" aria-label="后台导航">
+      <a class="button button-ghost" href="index.html">返回前台</a>
+      <button id="logoutButton" class="button button-danger" type="button" hidden>退出登录</button>
+    </nav>
+  </header>
+
+  <main class="admin-main container">
+    <section id="loginView" class="login-shell" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <div class="login-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        </div>
+        <h1 id="loginTitle">后台登录</h1>
+        <p>登录后管理失物招领信息与用户说明。</p>
+        <form id="loginForm">
+          <div class="form-field">
+            <label for="username">账号</label>
+            <input id="username" name="username" type="text" autocomplete="username" required placeholder="请输入管理账号">
+          </div>
+          <div class="form-field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="请输入管理密码">
+          </div>
+          <p id="loginError" class="form-error" role="alert"></p>
+          <button class="button button-primary button-full" type="submit">登录管理后台</button>
+        </form>
+        <p class="login-hint">演示账号：FZH　　密码：123456</p>
+      </div>
+    </section>
+
+    <section id="dashboardView" aria-labelledby="dashboardTitle" hidden>
+      <div class="admin-titlebar">
+        <div><span class="section-kicker">MANAGEMENT CONSOLE</span><h1 id="dashboardTitle">管理台</h1></div>
+        <p>管理信息发布与线索处理状态</p>
+      </div>
+
+      <p class="demo-notice">静态演示项目：账号密码和数据仅保存在本地浏览器中，不适合真实生产环境。清除浏览器站点数据会同时清除演示内容。</p>
+
+      <div class="admin-stats" aria-label="后台数据统计">
+        <div class="admin-stat"><span>全部信息</span><strong id="adminTotalItems">0</strong></div>
+        <div class="admin-stat"><span>当前线索</span><strong id="adminTotalClues">0</strong></div>
+        <div class="admin-stat"><span>待处理说明</span><strong id="adminPendingClues">0</strong></div>
+      </div>
+
+      <div class="admin-layout">
+        <section class="panel item-form" aria-labelledby="addItemTitle">
+          <div class="panel-heading">
+            <div><h2 id="addItemTitle">发布新信息</h2><p>带 * 的字段为必填项</p></div>
+          </div>
+          <form id="itemForm">
+            <div class="form-grid">
+              <div class="form-field form-field-full">
+                <label for="itemTitle">标题 *</label>
+                <input id="itemTitle" name="title" type="text" maxlength="60" required placeholder="例如：黑色笔记本电脑包">
+              </div>
+              <div class="form-field form-field-full">
+                <label for="itemType">类型 *</label>
+                <select id="itemType" name="type" required>
+                  <option value="lost">失物</option>
+                  <option value="found">招领</option>
+                </select>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="itemDescription">物品描述 *</label>
+                <textarea id="itemDescription" name="description" rows="4" maxlength="500" required placeholder="描述物品外观、特征等"></textarea>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="itemLocation">地点 *</label>
+                <input id="itemLocation" name="location" type="text" maxlength="100" required placeholder="丢失或拾获地点">
+              </div>
+              <div class="form-field form-field-full">
+                <label for="itemTime">时间 *</label>
+                <input id="itemTime" name="time" type="datetime-local" required>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="itemContact">联系人 *</label>
+                <input id="itemContact" name="contact" type="text" maxlength="80" required placeholder="姓名及联系方式">
+              </div>
+              <div class="form-field form-field-full">
+                <span class="form-label">物品图片</span>
+                <div id="imagePicker" class="image-picker">
+                  <input id="itemImage" class="image-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="imageHelp">
+                  <label for="itemImage" class="image-picker-label">
+                    <span id="imagePickerPlaceholder" class="image-picker-placeholder">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21M12 2v10M8 8l4 4 4-4"/></svg>
+                      <strong id="imagePickerTitle">点击选择本机图片</strong>
+                      <small>支持 JPG、PNG、WebP</small>
+                    </span>
+                    <img id="imagePreview" class="image-preview" alt="物品图片预览" hidden>
+                  </label>
+                  <button id="removeImage" class="image-remove" type="button" hidden>移除图片</button>
+                </div>
+                <p id="imageHelp" class="form-help">选填，原图不超过 10MB；大图会自动压缩，仅保存在当前浏览器。</p>
+              </div>
+              <div class="form-field form-field-full">
+                <label for="itemIcon">备用图标</label>
+                <select id="itemIcon" name="icon">
+                  <option value="other">通用物品</option>
+                  <option value="bag">包袋</option>
+                  <option value="card">卡片</option>
+                  <option value="headphones">耳机</option>
+                  <option value="umbrella">雨伞</option>
+                  <option value="book">书本</option>
+                  <option value="keys">钥匙</option>
+                  <option value="bottle">水杯</option>
+                </select>
+                <p class="form-help">未填写图片或图片加载失败时显示。</p>
+              </div>
+            </div>
+            <button class="button button-primary button-full" type="submit">发布信息</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="manageItemsTitle">
+          <div class="panel-heading">
+            <div><h2 id="manageItemsTitle">信息管理</h2><p>可删除信息或将线索数量清零</p></div>
+            <span id="itemsPanelCount" class="count-pill">0 条</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>信息</th><th>类型</th><th>地点 / 时间</th><th>联系人</th><th>线索</th><th>操作</th></tr></thead>
+              <tbody id="adminItemsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel clues-panel" aria-labelledby="clueListTitle">
+        <div class="panel-heading">
+          <div><h2 id="clueListTitle">线索 / 认领说明</h2><p>查看用户提交的内容并更新处理状态</p></div>
+          <span id="cluesPanelCount" class="count-pill">0 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>关联信息</th><th>说明内容</th><th>提交人联系方式</th><th>提交时间</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="adminCluesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div><strong>拾光 · 管理后台</strong><span>本地静态数据管理演示</span></div>
+      <p>本项目没有真实后端或数据库，请勿录入真实敏感信息。</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
